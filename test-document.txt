@@ -1,0 +1,12 @@
+DRIVER'S LICENSE
+State of California
+
+Name: John Doe
+Date of Birth: 03/15/1995
+Address: 123 Main St, Los Angeles, CA
+License Number: D123456789
+Expiration: 03/15/2028
+
+This is a sample document for testing the ZK Age Verification system.
+The birth date is March 15, 1995.
+Age verification should detect that this person is over 18 years old.

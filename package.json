@@ -1,0 +1,42 @@
+{
+  "name": "zk-age-verification",
+  "version": "1.0.0",
+  "description": "Privacy-preserving age verification system using Zero-Knowledge SNARKs and document processing",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rudranshg/zk-age-verification.git"
+  },
+  "homepage": "https://github.com/rudranshg/zk-age-verification#readme",
+  "bugs": {
+    "url": "https://github.com/rudranshg/zk-age-verification/issues"
+  },
+  "keywords": [
+    "zero-knowledge",
+    "zk-snarks",
+    "privacy",
+    "age-verification",
+    "circom",
+    "groth16",
+    "blockchain",
+    "web3"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run setup:circuits",
+    "setup:circuits": "cd circuits && npm install",
+    "compile:circuits": "cd circuits && npm run compile",
+    "setup:contracts": "cd contracts && npm install",
+    "deploy:contracts": "cd contracts && npm run deploy",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm start",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "test": "npm run test:circuits && npm run test:contracts",
+    "test:circuits": "cd circuits && npm test",
+    "test:contracts": "cd contracts && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "author": "Rudransh Garewal <rudranshg07@gmail.com>",
+  "license": "MIT"
+}

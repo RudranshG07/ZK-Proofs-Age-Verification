@@ -1,0 +1,26 @@
+{
+  "name": "zk-age-verification-circuits",
+  "version": "1.0.0",
+  "description": "Circom circuits for age verification",
+  "scripts": {
+    "compile": "circom age_verification.circom --r1cs --wasm --sym -o build/",
+    "setup": "snarkjs powersoftau new bn128 12 pot12_0000.ptau && snarkjs powersoftau contribute pot12_0000.ptau pot12_0001.ptau --name=\"First contribution\" -v && snarkjs powersoftau prepare phase2 pot12_0001.ptau pot12_final.ptau -v && snarkjs groth16 setup build/age_verification.r1cs pot12_final.ptau age_verification_0000.zkey && snarkjs zkey contribute age_verification_0000.zkey age_verification_0001.zkey --name=\"1st Contributor Name\" -v && snarkjs zkey export verificationkey age_verification_0001.zkey verification_key.json",
+    "generate-proof": "node generate_proof.js",
+    "verify-proof": "node verify_proof.js",
+    "test": "mocha test/"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "snarkjs": "^0.7.4"
+  },
+  "devDependencies": {
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0"
+  },
+  "author": "Rudransh Garewal <rudranshg07@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rudranshg/zk-age-verification.git"
+  }
+}
